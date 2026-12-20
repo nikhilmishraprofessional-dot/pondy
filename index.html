@@ -142,6 +142,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--dc);outline-offset:
  <section id="v-us" hidden><div class="us" id="us"></div></section>
 
 <style>
+:root:not(.ready) header .wrap,:root:not(.ready) main{visibility:hidden}
 .foot{color:var(--soft);font-size:14px;padding:24px 0 40px;border-top:1px solid var(--line);margin-top:26px}
 .foot p{margin:0 0 6px}
 </style>
@@ -402,7 +403,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 });
 addEventListener('claude:export',e=>e.detail.setRows('#list',O.map(o=>({Place:o.n,Kind:o.k,Distance:o.w,'Cost for five':o.cost||'',Done:done[o.id]?'yes':''}))));
 const HOT=window.claude&&window.claude.hot;
-if(HOT){HOT.snapshot(()=>({day:S.day,slot:S.slot,view:S.view,en:S.en,mood:S.mood,hu:S.hu,filt:S.filt}));HOT.ready(d=>{if(d&&d.day)Object.assign(S,d);show(S.view||'now')})}else show('now');
+if(HOT){HOT.snapshot(()=>({day:S.day,slot:S.slot,view:S.view,en:S.en,mood:S.mood,hu:S.hu,filt:S.filt}));HOT.ready(d=>{if(d&&d.day)Object.assign(S,d);show(S.view||'now');document.documentElement.classList.add('ready')})}else show('now');
+document.documentElement.classList.add('ready');
 }
 </script>
 </body>
