@@ -36,12 +36,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--dc);outline-offset:
 .days span{font-size:12px;color:var(--soft)}
 .days button[aria-pressed=true]{background:var(--dc);color:#fff}
 .days button[aria-pressed=true] span{color:#fff;opacity:.9}
+.base{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.base .ic{width:40px;height:40px;border-radius:12px}.base .ic svg{width:22px;height:22px}
+.base b{display:block}.base span{font-size:13px;color:var(--soft)}
+.base a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--dc);color:#fff;text-decoration:none;font-weight:600}
 </style>
 <header>
  <div class="hero"><div class="art" id="art"></div>
   <div class="over"><div class="wrap"><small>Pondy, our way · 25–28 December</small><h1 id="dname">Friday 25</h1><p id="dtheme">Arrival and Christmas</p></div></div>
  </div>
- <div class="wrap"><div class="days" id="days" role="group" aria-label="Day"></div></div>
+ <div class="wrap"><div class="days" id="days" role="group" aria-label="Day"></div>
+ <div class="base" id="base"></div></div>
 </header>
 
 <style>
@@ -83,9 +88,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--dc);outline-offset:
 .mk::after{content:"";position:absolute;left:2px;top:2px;width:5px;height:5px;border-radius:50%;background:currentColor}
 .mk.v{color:var(--veg)}.mk.nv{color:var(--nv)}.mk.nv::after{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .mk.sh{color:var(--soft)}
-.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.acts{display:flex;gap:8px;margin-top:2px;grid-column:1/-1}
+.acts>*{flex:1 1 0;justify-content:center;padding:0 10px!important;white-space:nowrap}
 .acts a,.done{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:none;text-decoration:none;font-size:15px;font-weight:500}
 .acts a{background:var(--dc);color:#fff;border-color:var(--dc)}
+.acts a.ghost{background:none;color:var(--dc)}
 .done[aria-pressed=true]{background:var(--mon);color:#fff;border-color:var(--mon)}
 .dn{opacity:.55}
 .row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
@@ -93,11 +100,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--dc);outline-offset:
 .row .ic svg{width:22px;height:22px;stroke:var(--dc)}
 .row b{font-weight:600;display:block}
 .row .k{margin:0}
-.row a{font-size:14px;color:var(--dc);font-weight:600;text-decoration:none;padding:10px 0}
+.row a{font-size:14px;color:var(--dc);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .ctl{margin:14px 0 4px}
 .ctl h3{font-size:15px;font-family:"Fira Sans",sans-serif;font-weight:600;color:var(--soft);margin:12px 0 6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-size:15px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .more{border:0;background:none;color:var(--dc);font-weight:600;padding:14px 0;min-height:44px}
 .empty{color:var(--soft);padding:12px 0}
@@ -119,7 +126,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--dc);outline-offset:
 
 <style>
 .filt{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 6px}
-.filt button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px}
+.filt button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px}
 .filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
  <section id="v-all" hidden><div class="filt" id="filt"></div><div id="list"></div></section>
@@ -160,6 +167,7 @@ function W(days,...spans){const o={};for(const d of days){o[d]=spans.map(([a,b])
 const Q=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s);
 // zone: town | north (Auroville side) | south | west | road
 const O=[
+{id:'abra',b:'stay',n:'Abra, our stay',k:'White Town, near Our Lady of Angels church',z:'town',w:'Home base',win:{fri:[[h(12),h(24)]],sat:[[0,h(24)]],sun:[[0,h(24)]],mon:[[0,h(11)]]},tip:'Check out by 11 AM on Monday. The map pin is the approximate area; use the exact pin from the host’s message.',map:'11.9295,79.8318'},
 // ---- meals
 {id:'ohpondi',b:'meal',n:'Oh Pondi',k:'Tamil and North Indian, first floor',z:'town',w:'0.6 km · 8–10 min walk',cost:2600,f:'mix',hu:'famished',en:1,mood:['comfort'],win:W(ALL4,[h(12),h(24)]),book:{day:'fri',t:h(13,30),txt:'Booked, 1:30 PM'},tip:'Veg: mushroom fry, paneer butter masala, dal tadka. Non-veg: OP chicken, chettinad chicken, chicken biryani. Shared: 4 parotta, 1 rice.',map:'11.9251115,79.8334049'},
 {id:'mp',b:'meal',n:'Maison Perumal',k:'Christmas dinner, Tamil home style',z:'town',w:'1.2 km · 2 autos',cost:3300,f:'mix',hu:'either',en:1,mood:['celebrate'],win:W(['fri','sat','sun'],[h(19),h(22,30)]),book:{day:'fri',t:h(20),txt:'Booked, 8 PM'},tip:'Veg: vendakkai moore kuzhambu, paruppu urundai kuzhambu, vazhapoo vadai, sakkarai valli bonda. Non-veg: curry-leaf fish fry, milagu kozhi, kothamalli kozhi. Mains come with rice or chapati and sides. Skip the thali, cocktails and the big prawns.',map:'11.94044,79.83156'},
@@ -231,12 +239,14 @@ sun:[['Sunday Market','Sundays only','only'],['Serenity bazaar','Last weekend da
 mon:[['Check out','Leave about 10 AM','tip'],['Museums, New Banana Cafe','Closed Mondays','only'],['Lunch on the road','Tiruvannamalai, about 12:30','tip']]
 };
 
+
 // Each moment: [id, label, minutes, shown time, where, kind, plan ids, backup ids, note]
 const SL={
 fri:[['b','Breakfast stop',h(7),'7:00','road','plan',['chinnar'],['balaji']],
  ['t','Tea stop',h(10),'10:00','road','plan',['bhimas'],['ramana','aaryas']],
+ ['a','Reach Abra',h(12,45),'12:45','town','plan',['abra'],[],'Drop bags, park and freshen up before lunch. If the room isn’t ready yet, leave the bags with the host.'],
  ['l','Lunch',h(13,30),'1:30','town','plan',['ohpondi'],['crepe','surguru','tike']],
- ['r','Rest',h(15),'3:00','town','plan',[],['crepe','baker'],'Rest at Abra until about 4:15. The walk starts at 4:30.'],
+ ['r','Rest',h(15),'3:00','town','plan',['abra'],['crepe','baker'],'Rest at Abra until about 4:15. The walk starts at 4:30.'],
  ['w','Walk to the sea',h(16,30),'4:30','town','plan',['ashram','manakula','park','prom'],['lecafe','gelato']],
  ['c','Christmas lights',h(19),'7:00','town','plan',['lights'],['prom','lecafe']],
  ['d','Christmas dinner',h(20),'8:00','town','plan',['mp'],['crepe','dragons','surguru']],
@@ -260,13 +270,13 @@ sun:[['e','Early walk',h(7),'7:00','town','plan',['kolam','goubert'],['sunrise',
  ['n','Late',h(21,30),'9:30','town','free','relax']],
 mon:[['e','Early',h(6,30),'6:30','town','free','sea'],
  ['b','Breakfast',h(8),'8:00','town','plan',['crepe','surguru','ich'],['baker','a2b']],
- ['c','Check out',h(9,30),'9:30','town','plan',[],['basilica','prom'],'Pack, check out and leave by about 10. Every half hour later means more of Bengaluru\'s evening traffic.'],
+ ['c','Check out',h(9,30),'9:30','town','plan',['abra'],['basilica','prom'],'Pack, check out and leave by about 10. Every half hour later means more of Bengaluru\'s evening traffic.'],
  ['l','Lunch on the road',h(12,30),'12:30','road','plan',['bhimas'],['ramana','mangalam']],
  ['t','Tea on the road',h(15),'3:00','road','plan',['ssb'],['chinnar','a2bh']],
  ['h','Home',h(17,30),'5:30','road','plan',[],['a2bh'],'Home between about 5:15 and 6:45. Sunset in Bengaluru is about 6:01.']]};
 const THEME={fri:'Arrival and Christmas',sat:'Auroville and Serenity',sun:'Town and the sea',mon:'Easy checkout, drive home'};
 const IC={plate:'<circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/><path d="M3 4v6M5 4v6M4 10v10M20 4c-1.5 1-2 3-2 5h2v11"/>',cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',car:'<path d="M4 15l2-6h12l2 6v4H4z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M4 15h16"/>',temple:'<path d="M12 3l3 4H9zM8 7h8l1 4H7zM6 11h12v9H6zM10 20v-4h4v4"/>',om:'<circle cx="12" cy="12" r="8"/><path d="M12 7c-2 2-2 5 0 6s2 4 0 5M9 12h6"/>',church:'<path d="M12 2v4M10 4h4M12 6l6 5v9H6v-9zM10 20v-4h4v4"/>',wave:'<path d="M2 15c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/><circle cx="17" cy="6" r="2.5"/>',boat:'<path d="M3 16h18l-3 4H6zM12 3v13M12 4l6 9h-6"/>',sphere:'<circle cx="12" cy="10" r="6"/><path d="M4 20c2-3 4-4 8-4s6 1 8 4"/>',basket:'<path d="M4 10h16l-2 9H6zM8 10l3-6M16 10l-3-6M9 14v2M12 14v2M15 14v2"/>',tree:'<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 21h6"/>',museum:'<path d="M3 9l9-5 9 5zM5 9v8M9 9v8M15 9v8M19 9v8M3 20h18"/>',walk:'<circle cx="13" cy="4" r="2"/><path d="M12 7l-3 5 3 2v6M12 9l4 3M9 12l-2 8"/>',home:'<path d="M3 11l9-7 9 7M6 10v10h12V10"/>',pin:'<path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',people:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 6 2 6 5"/>',leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15zM5 19l8-8"/>',heart:'<path d="M12 20s-7-4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 6-7 10-7 10z"/>',rupee:'<path d="M7 4h10M7 8h10M7 4c6 0 6 8 0 8l7 8"/>'};
-const ICON={ashram:'om',manakula:'temple',basilica:'church',lights:'church',prom:'wave',sunrise:'wave',eden:'wave',serenity:'wave',paradise:'boat',auroville:'sphere',park:'tree',botanic:'tree',ousteri:'tree',museum:'museum',bdasan:'museum',stroll:'walk',kolam:'walk',goubert:'basket',sunmkt:'basket',shops:'basket',paper:'basket',gelato:'cup'};
+const ICON={abra:'home',ashram:'om',manakula:'temple',basilica:'church',lights:'church',prom:'wave',sunrise:'wave',eden:'wave',serenity:'wave',paradise:'boat',auroville:'sphere',park:'tree',botanic:'tree',ousteri:'tree',museum:'museum',bdasan:'museum',stroll:'walk',kolam:'walk',goubert:'basket',sunmkt:'basket',shops:'basket',paper:'basket',gelato:'cup'};
 const iconOf=o=>ICON[o.id]||(o.b==='road'?'car':o.hu==='peckish'?'cup':o.hu?'plate':'pin');
 const ico=n=>`<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]||IC.pin}</svg></div>`;
 const fmt=m=>{m=((m%1440)+1440)%1440;let H=Math.floor(m/60),M=m%60,ap=H<12?'AM':'PM';H=H%12||12;return H+(M?':'+String(M).padStart(2,'0'):'')+' '+ap};
@@ -288,7 +298,7 @@ function openUntil(o,day,t){const w=(o.win||{})[day];if(!w)return null;for(const
 function nextOpen(o,day,t){const w=(o.win||{})[day];if(!w)return null;for(const[a,b]of w)if(a>t)return a;return null}
 const REACH={town:['town','north','south','west'],north:['north','town'],south:['south','town'],road:['road']};
 function rate(o,a,day){
- if(done[o.id])return null;
+ if(done[o.id]||o.b==='stay')return null;
  const t=a.time,place=a.place,hu=a.hunger,en=a.energy,mood=a.mood;
  if(!REACH[place].includes(o.z))return null;
  if((day==='fri'||day==='mon')&&place==='town'&&o.z!=='town')return null;
@@ -318,13 +328,15 @@ function tipHTML(t){if(!t)return '';
 function tags(o,t,extra){const r=[...(extra||[])];const u=openUntil(o,S.day,t),n=u===null?nextOpen(o,S.day,t):null;
  if(o.book&&o.book.day===S.day)r.unshift([o.book.txt,1]);
  if(u!==null&&u<h(24))r.push(['Open till '+fmt(u),0]);else if(n!==null)r.push(['Opens '+fmt(n),0]);else if(u===null)r.push(['Closed at this time',0]);
- r.push([o.w,0]);if(o.cost)r.push(['~₹'+o.cost.toLocaleString('en-IN')+' for five',0]);
+ r.push([o.z!=='road'&&/walk|car/.test(o.w)?o.w.replace(/^~?/,'From Abra ~'):o.w,0]);if(o.cost)r.push(['~₹'+o.cost.toLocaleString('en-IN')+' for five',0]);
  if(o.f)r.push([o.f==='mix'?'Veg + non-veg':o.f==='veg'?'Veg':o.f==='nonveg'?'Few veg dishes':'Veg? check',0]);
  if(o.chk)r.push(['Hours: check',0]);
  return `<div class="tags">${r.map(([x,hot])=>`<i class="${hot?'hot':''}">${esc(x)}</i>`).join('')}</div>`}
-const mapA=o=>o.map?`<a href="${esc(Q(o.map))}" target="_blank" rel="noopener">Map</a>`:'';
+const ABRAQ='11.9295,79.8318';
+const routeQ=o=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(ABRAQ)+'&destination='+encodeURIComponent(o.map)+'&travelmode='+(/walk/.test(o.w)?'walking':'driving');
+const mapA=o=>o.map?`<a href="${esc(Q(o.map))}" target="_blank" rel="noopener">Map</a>`+(o.z!=='road'&&o.b!=='stay'?`<a class="ghost" href="${esc(routeQ(o))}" target="_blank" rel="noopener">Route</a>`:''):'';
 const doneB=o=>`<button class="done" data-id="${o.id}" aria-pressed="${!!done[o.id]}">${done[o.id]?'Done ✓':'Mark done'}</button>`;
-function big(o,t,extra){return `<article class="big${done[o.id]?' dn':''}">${ico(iconOf(o))}<div><h3>${esc(o.n)}</h3><div class="k">${esc(o.k)}</div>${tags(o,t,extra)}<div class="tip">${tipHTML(o.tip)}</div><div class="acts">${mapA(o)}${doneB(o)}</div></div></article>`}
+function big(o,t,extra){const st=o.b==='stay';return `<article class="big${done[o.id]&&!st?' dn':''}">${ico(iconOf(o))}<div><h3>${esc(o.n)}</h3><div class="k">${esc(o.k)}</div>${st?`<div class="tags"><i class="hot">Home base</i><i>Approximate pin</i></div>`:tags(o,t,extra)}<div class="tip">${tipHTML(o.tip)}</div></div><div class="acts">${mapA(o)}${st?'':doneB(o)}</div></article>`}
 function small(o,t){const u=openUntil(o,S.day,t),n=u===null?nextOpen(o,S.day,t):null;
  const st=u!==null&&u<h(24)?' · till '+fmt(u):n!==null?' · opens '+fmt(n):'';
  return `<div class="row${done[o.id]?' dn':''}">${ico(iconOf(o))}<div><b>${esc(o.n)}</b><div class="k">${esc(o.k)}${o.cost?' · ~₹'+o.cost.toLocaleString('en-IN'):''}${esc(st)}</div></div>${o.map?`<a href="${esc(Q(o.map))}" target="_blank" rel="noopener">Map</a>`:''}</div>`}
@@ -341,19 +353,19 @@ function renderNow(){
   if(s[8])html+=`<div class="note">${esc(s[8])}</div>`;
   html+=plan.map(o=>big(o,t,[].concat(o.pencil||[]).filter(p=>p.day===day&&Math.abs(p.t-t)<=90).map(p=>[p.txt,1]))).join('');
   const alts=s[7].map(id=>byId[id]).filter(o=>o&&!done[o.id]&&openish(o,day,t));
-  if(alts.length)html+=`<h2 class="sec">If plans change</h2>${alts.map(o=>small(o,t)).join('')}`;
+  if(alts.length)html+=`<h2 class="sec">If plans change</h2>${alts.map(o=>big(o,t,[['Backup',0]])).join('')}`;
   if(s[4]!=='road'){
    html+=`<button class="more" id="more">${S.more?'Hide the rest':'Everything else open at '+s[3]}</button>`;
    if(S.more){const skip=new Set([...s[6],...s[7]]),hungry=plan.some(o=>o.hu);
     const rs=O.filter(o=>!skip.has(o.id)).map(o=>rate(o,{time:t,place:s[4],hunger:hungry?'famished':'none',energy:'okay',mood:'any'},day)).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,8);
-    html+=rs.length?rs.map(r=>small(r.o,t)).join(''):`<p class="empty">Nothing else is open then.</p>`}}
+    html+=rs.length?rs.map(r=>big(r.o,t)).join(''):`<p class="empty">Nothing else is open then.</p>`}}
  } else {
   html+=`<div class="ctl"><h3>How is everyone feeling?</h3>${seg('en',[['fresh','Fresh'],['okay','Okay'],['drained','Tired']])}<h3>In the mood for</h3>${seg('mood',[['any','Anything'],['sea','The sea'],['relax','Relaxing'],['explore','Exploring'],['spiritual','Quiet'],['heritage','Heritage'],['shop','Shopping']])}<h3>Hungry?</h3>${seg('hu',[['none','No'],['peckish','A snack'],['famished','A meal']])}</div>`;
   const a={time:t,place:s[4],hunger:S.hu,energy:S.en,mood:S.mood};
   const rs=O.map(o=>rate(o,a,day)).filter(Boolean).sort((x,y)=>y.sc-x.sc);
   const eat=rs.filter(r=>r.o.hu),doo=rs.filter(r=>!r.o.hu);
-  if(S.hu!=='none'&&eat.length)html+=`<h2 class="sec">${S.hu==='famished'?'Eat':'A snack'}</h2>`+big(eat[0].o,t)+eat.slice(1,4).map(r=>small(r.o,t)).join('');
-  if(doo.length){html+=`<h2 class="sec">Do this</h2>`;html+=S.hu==='none'?big(doo[0].o,t)+doo.slice(1,5).map(r=>small(r.o,t)).join(''):doo.slice(0,4).map(r=>small(r.o,t)).join('')}
+  if(S.hu!=='none'&&eat.length)html+=`<h2 class="sec">${S.hu==='famished'?'Eat':'A snack'}</h2>`+eat.slice(0,3).map(r=>big(r.o,t)).join('');
+  if(doo.length)html+=`<h2 class="sec">Do this</h2>`+doo.slice(0,S.hu==='none'?5:3).map(r=>big(r.o,t)).join('');
   if(!rs.length)html+=`<p class="empty">Not much is open now. A quiet walk on the promenade, or rest.</p>`;
  }
  $('now').innerHTML=html;
@@ -373,6 +385,7 @@ const US=[['people','Who is travelling','<p>Five adults: Mom, Dad, Nikhil, his b
  ['pin','How this works','<ul><li>Pick the day, then the moment. Planned moments show the plan and a few backups.</li><li>Free moments ask how everyone feels and suggest what is open and close by.</li><li>On the highway it only shows highway stops.</li></ul>']];
 function renderUs(){$('us').innerHTML=US.map(([i,t,b])=>`<div class="uc">${ico(i)}<div><h3>${t}</h3>${b}</div></div>`).join('')}
 function renderHead(){
+ $('base').innerHTML=`${ico('home')}<div><b>Abra, our stay</b><span>White Town, near Our Lady of Angels · pin is approximate</span></div><a href="${esc(Q(ABRAQ))}" target="_blank" rel="noopener">Map</a>`;
  const d=DAYS.find(x=>x.id===S.day);document.documentElement.style.setProperty('--dc',`var(--${S.day})`);
  $('art').innerHTML=document.getElementById('h-'+S.day).innerHTML;$('dname').textContent=d.name;$('dtheme').textContent=THEME[S.day];
  $('days').innerHTML=DAYS.map(x=>`<button data-d="${x.id}" aria-pressed="${x.id===S.day}"><b>${x.d} ${x.n}</b><span>${['Arrive','Auroville','Sea','Home'][DAYS.indexOf(x)]}</span></button>`).join('')}
