@@ -329,7 +329,7 @@ function tipHTML(t){if(!t)return '';
   return `<p class="ln"><span class="mk ${cls}" aria-label="${m[1]}"></span><span><b>${m[1]}</b> ${esc(items.replace(/\.$/,''))}</span></p>`+(rest.length?`<p>${esc(rest.join('. '))}</p>`:'')}).join('')}
 function tags(o,t,extra){const r=[...(extra||[])];const u=openUntil(o,S.day,t),n=u===null?nextOpen(o,S.day,t):null;
  if(o.book&&o.book.day===S.day)r.unshift([o.book.txt,1]);
- if(u!==null&&u<h(24))r.push(['Open till '+fmt(u),0]);else if(n!==null)r.push(['Opens '+fmt(n),0]);else if(u===null)r.push(['Closed at this time',0]);
+ if(u!==null&&u<h(24))r.push([(o.b==='road'?'Fits the drive till ':'Open till ')+fmt(u),0]);else if(n!==null)r.push(['Opens '+fmt(n),0]);else if(u===null)r.push(['Closed at this time',0]);
  r.push([o.z!=='road'&&/walk|car/.test(o.w)?o.w.replace(/^~?/,'From Abra ~'):o.w,0]);if(o.cost)r.push(['~₹'+o.cost.toLocaleString('en-IN')+' for five',0]);
  if(o.f)r.push([o.f==='mix'?'Veg + non-veg':o.f==='veg'?'Veg':o.f==='nonveg'?'Few veg dishes':'Veg? check',0]);
  if(o.chk)r.push(['Hours: check',0]);
