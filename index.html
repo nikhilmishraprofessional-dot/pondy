@@ -310,6 +310,7 @@ function rate(o,a,day){
  const meal=!!o.hu;
  if(hu==='none'&&meal)return null;
  if(en==='drained'&&o.en>=2&&!meal)return null;
+ if(en==='drained'&&place==='town'&&o.z!=='town')return null; // tired in town: nothing that needs a drive out
  if(en==='okay'&&o.en>=3)return null;
  let sc=0;
  if(o.book&&Math.abs(o.book.t-t)>75)return null;
