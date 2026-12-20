@@ -168,7 +168,7 @@ function W(days,...spans){const o={};for(const d of days){o[d]=spans.map(([a,b])
 const Q=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s);
 // zone: town | north (Auroville side) | south | west | road
 const O=[
-{id:'abra',b:'stay',n:'Abra, our stay',k:'White Town, near Our Lady of Angels church',z:'town',w:'Home base',win:{fri:[[h(12),h(24)]],sat:[[0,h(24)]],sun:[[0,h(24)]],mon:[[0,h(11)]]},tip:'Check out by 11 AM on Monday. The map pin is the approximate area; use the exact pin from the host’s message.',map:'11.9295,79.8318'},
+{id:'abra',b:'stay',n:'Abra, our stay',k:'35 Capitaine Marius Xavier St, MG Road area',z:'town',w:'Home base',win:{fri:[[h(12),h(24)]],sat:[[0,h(24)]],sun:[[0,h(24)]],mon:[[0,h(11)]]},tip:'Check out by 11 AM on Monday.',map:'11.92994,79.83119',url:'https://maps.app.goo.gl/196eYQbz8MdHEeUM9'},
 // ---- meals
 {id:'ohpondi',b:'meal',n:'Oh Pondi',k:'Tamil and North Indian, first floor',z:'town',w:'0.6 km · 8–10 min walk',cost:2600,f:'mix',hu:'famished',en:1,mood:['comfort'],win:W(ALL4,[h(12),h(24)]),book:{day:'fri',t:h(13,30),txt:'Booked, 1:30 PM'},tip:'Veg: mushroom fry, paneer butter masala, dal tadka. Non-veg: OP chicken, chettinad chicken, chicken biryani. Shared: 4 parotta, 1 rice.',map:'11.9251115,79.8334049'},
 {id:'mp',b:'meal',n:'Maison Perumal',k:'Christmas dinner, Tamil home style',z:'town',w:'1.2 km · 2 autos',cost:3300,f:'mix',hu:'either',en:1,mood:['celebrate'],win:W(['fri','sat','sun'],[h(19),h(22,30)]),book:{day:'fri',t:h(20),txt:'Booked, 8 PM'},tip:'Veg: vendakkai moore kuzhambu, paruppu urundai kuzhambu, vazhapoo vadai, sakkarai valli bonda. Non-veg: curry-leaf fish fry, milagu kozhi, kothamalli kozhi. Mains come with rice or chapati and sides. Skip the thali, cocktails and the big prawns.',map:'11.94044,79.83156'},
@@ -334,11 +334,11 @@ function tags(o,t,extra){const r=[...(extra||[])];const u=openUntil(o,S.day,t),n
  if(o.f)r.push([o.f==='mix'?'Veg + non-veg':o.f==='veg'?'Veg':o.f==='nonveg'?'Few veg dishes':'Veg? check',0]);
  if(o.chk)r.push(['Hours: check',0]);
  return `<div class="tags">${r.map(([x,hot])=>`<i class="${hot?'hot':''}">${esc(x)}</i>`).join('')}</div>`}
-const ABRAQ='11.9295,79.8318';
+const ABRAQ='11.92994,79.83119',ABRAURL='https://maps.app.goo.gl/196eYQbz8MdHEeUM9';
 const routeQ=o=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(ABRAQ)+'&destination='+encodeURIComponent(o.map)+'&travelmode='+(/walk/.test(o.w)?'walking':'driving');
-const mapA=o=>o.map?`<a href="${esc(Q(o.map))}" target="_blank" rel="noopener">Map</a>`+(o.z!=='road'&&o.b!=='stay'?`<a class="ghost" href="${esc(routeQ(o))}" target="_blank" rel="noopener">Route</a>`:''):'';
+const mapA=o=>o.map?`<a href="${esc(o.url||Q(o.map))}" target="_blank" rel="noopener">Map</a>`+(o.z!=='road'&&o.b!=='stay'?`<a class="ghost" href="${esc(routeQ(o))}" target="_blank" rel="noopener">Route</a>`:''):'';
 const doneB=o=>`<button class="done" data-id="${o.id}" aria-pressed="${!!done[o.id]}">${done[o.id]?'Done ✓':'Mark done'}</button>`;
-function big(o,t,extra){const st=o.b==='stay';return `<article class="big${done[o.id]&&!st?' dn':''}">${ico(iconOf(o))}<div><h3>${esc(o.n)}</h3><div class="k">${esc(o.k)}</div>${st?`<div class="tags"><i class="hot">Home base</i><i>Approximate pin</i></div>`:tags(o,t,extra)}<div class="tip">${tipHTML(o.tip)}</div></div><div class="acts">${mapA(o)}${st?'':doneB(o)}</div></article>`}
+function big(o,t,extra){const st=o.b==='stay';return `<article class="big${done[o.id]&&!st?' dn':''}">${ico(iconOf(o))}<div><h3>${esc(o.n)}</h3><div class="k">${esc(o.k)}</div>${st?`<div class="tags"><i class="hot">Home base</i><i>Check out by 11 AM Monday</i></div>`:tags(o,t,extra)}<div class="tip">${tipHTML(o.tip)}</div></div><div class="acts">${mapA(o)}${st?'':doneB(o)}</div></article>`}
 function small(o,t){const u=openUntil(o,S.day,t),n=u===null?nextOpen(o,S.day,t):null;
  const st=u!==null&&u<h(24)?' · till '+fmt(u):n!==null?' · opens '+fmt(n):'';
  return `<div class="row${done[o.id]?' dn':''}">${ico(iconOf(o))}<div><b>${esc(o.n)}</b><div class="k">${esc(o.k)}${o.cost?' · ~₹'+o.cost.toLocaleString('en-IN'):''}${esc(st)}</div></div>${o.map?`<a href="${esc(Q(o.map))}" target="_blank" rel="noopener">Map</a>`:''}</div>`}
@@ -387,7 +387,7 @@ const US=[['people','Who is travelling','<p>Five adults: Mom, Dad, Nikhil, his b
  ['pin','How this works','<ul><li>Pick the day, then the moment. Planned moments show the plan and a few backups.</li><li>Free moments ask how everyone feels and suggest what is open and close by.</li><li>On the highway it only shows highway stops.</li></ul>']];
 function renderUs(){$('us').innerHTML=US.map(([i,t,b])=>`<div class="uc">${ico(i)}<div><h3>${t}</h3>${b}</div></div>`).join('')}
 function renderHead(){
- $('base').innerHTML=`${ico('home')}<div><b>Abra, our stay</b><span>White Town, near Our Lady of Angels · pin is approximate</span></div><a href="${esc(Q(ABRAQ))}" target="_blank" rel="noopener">Map</a>`;
+ $('base').innerHTML=`${ico('home')}<div><b>Abra, our stay</b><span>35 Capitaine Marius Xavier St, MG Road area</span></div><a href="${esc(ABRAURL)}" target="_blank" rel="noopener">Map</a>`;
  const d=DAYS.find(x=>x.id===S.day);document.documentElement.style.setProperty('--dc',`var(--${S.day})`);
  $('art').innerHTML=document.getElementById('h-'+S.day).innerHTML;$('dname').textContent=d.name;$('dtheme').textContent=THEME[S.day];
  $('days').innerHTML=DAYS.map(x=>`<button data-d="${x.id}" aria-pressed="${x.id===S.day}"><b>${x.d} ${x.n}</b><span>${['Arrive','Auroville','Sea','Home'][DAYS.indexOf(x)]}</span></button>`).join('')}
